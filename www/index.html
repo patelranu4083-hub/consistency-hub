@@ -430,16 +430,16 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "consistency_hub_forest_v2";
+  var STORAGE_KEY = "consistency_hub_forest_v3";
 
-  const EDIT_ICON = "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20h9'/><path d='M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z'/></svg>";
-  const TRASH_ICON = "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 6 5 6 21 6'/><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/><line x1='10' y1='11' x2='10' y2='17'/><line x1='14' y1='11' x2='14' y2='17'/></svg>";
+  var EDIT_ICON = "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20h9'/><path d='M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z'/></svg>";
+  var TRASH_ICON = "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 6 5 6 21 6'/><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/><line x1='10' y1='11' x2='10' y2='17'/><line x1='14' y1='11' x2='14' y2='17'/></svg>";
 
   function loadData() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      var raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw);
+        var parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.habits)) return parsed;
       }
     } catch (e) {}
@@ -453,12 +453,12 @@
     };
   }
 
-  let data = loadData();
+  var data = loadData();
   if (!data.reminder) data.reminder = { enabled: false, time: "21:00" };
 
-  const dateInput = document.getElementById("trackDate");
-  const nowObj = new Date();
-  const todayStr = nowObj.getFullYear() + "-" + String(nowObj.getMonth() + 1).padStart(2, "0") + "-" + String(nowObj.getDate()).padStart(2, "0");
+  var dateInput = document.getElementById("trackDate");
+  var nowObj = new Date();
+  var todayStr = nowObj.getFullYear() + "-" + String(nowObj.getMonth() + 1).padStart(2, "0") + "-" + String(nowObj.getDate()).padStart(2, "0");
   dateInput.value = todayStr;
 
   function save() {
@@ -469,18 +469,18 @@
   }
 
   function changeDay(offset) {
-    const parts = dateInput.value.split("-");
-    const cur = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var parts = dateInput.value.split("-");
+    var cur = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
     cur.setDate(cur.getDate() + offset);
     dateInput.value = cur.getFullYear() + "-" + String(cur.getMonth() + 1).padStart(2, "0") + "-" + String(cur.getDate()).padStart(2, "0");
     render();
   }
 
   function addHabit() {
-    const nameEl = document.getElementById("newHabitName");
-    const targetEl = document.getElementById("newHabitTarget");
-    const name = nameEl.value.trim();
-    const target = targetEl.value.trim();
+    var nameEl = document.getElementById("newHabitName");
+    var targetEl = document.getElementById("newHabitTarget");
+    var name = nameEl.value.trim();
+    var target = targetEl.value.trim();
     if (!name) {
       alert("Please enter a task name!");
       return;
@@ -497,8 +497,8 @@
   }
 
   function setStatus(habitId, status) {
-    const d = dateInput.value;
-    const h = data.habits.find(function(x) { return x.id === habitId; });
+    var d = dateInput.value;
+    var h = data.habits.find(function(x) { return x.id === habitId; });
     if (!h) return;
     if (h.logs[d] === status) {
       delete h.logs[d];
@@ -515,7 +515,7 @@
   }
 
   function openEdit(habitId) {
-    const h = data.habits.find(function(x) { return x.id === habitId; });
+    var h = data.habits.find(function(x) { return x.id === habitId; });
     if (!h) return;
     document.getElementById("editId").value = h.id;
     document.getElementById("editName").value = h.name;
@@ -528,14 +528,14 @@
   }
 
   function saveEdit() {
-    const id = Number(document.getElementById("editId").value);
-    const name = document.getElementById("editName").value.trim();
-    const target = document.getElementById("editTarget").value.trim();
+    var id = Number(document.getElementById("editId").value);
+    var name = document.getElementById("editName").value.trim();
+    var target = document.getElementById("editTarget").value.trim();
     if (!name) {
       alert("Task name cannot be empty!");
       return;
     }
-    const h = data.habits.find(function(x) { return x.id === id; });
+    var h = data.habits.find(function(x) { return x.id === id; });
     if (h) {
       h.name = name;
       h.target = target;
@@ -552,16 +552,16 @@
   }
 
   async function scheduleNativeAlarm(timeStr) {
-    const LocalNotifications = getNativeNotifPlugin();
+    var LocalNotifications = getNativeNotifPlugin();
     if (!LocalNotifications) return false;
     try {
-      const perm = await LocalNotifications.requestPermissions();
+      var perm = await LocalNotifications.requestPermissions();
       if (perm.display !== "granted") {
         alert("Please allow Notification permission for Consistency Hub in Phone Settings.");
         return false;
       }
       await LocalNotifications.cancel({ notifications: [{ id: 101 }] });
-      const parts = timeStr.split(":").map(Number);
+      var parts = timeStr.split(":").map(Number);
       await LocalNotifications.schedule({
         notifications: [
           {
@@ -583,7 +583,7 @@
   }
 
   async function cancelNativeAlarm() {
-    const LocalNotifications = getNativeNotifPlugin();
+    var LocalNotifications = getNativeNotifPlugin();
     if (!LocalNotifications) return;
     try {
       await LocalNotifications.cancel({ notifications: [{ id: 101 }] });
@@ -591,7 +591,7 @@
   }
 
   async function updateReminderTime() {
-    const newTime = document.getElementById("remTime").value || "21:00";
+    var newTime = document.getElementById("remTime").value || "21:00";
     data.reminder.time = newTime;
     if (data.reminder.enabled) {
       await scheduleNativeAlarm(newTime);
@@ -600,11 +600,11 @@
   }
 
   async function toggleReminder() {
-    const timeVal = document.getElementById("remTime").value || "21:00";
+    var timeVal = document.getElementById("remTime").value || "21:00";
     data.reminder.time = timeVal;
 
     if (!data.reminder.enabled) {
-      const nativeOk = await scheduleNativeAlarm(timeVal);
+      var nativeOk = await scheduleNativeAlarm(timeVal);
       data.reminder.enabled = true;
       save();
       if (nativeOk) {
@@ -620,19 +620,20 @@
   }
 
   function downloadCalendarReminder() {
-    const timeVal = document.getElementById("remTime").value || "21:00";
-    const parts = timeVal.split(":");
-    const hh = parts[0];
-    const mm = parts[1];
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = String(now.getMonth() + 1).padStart(2, "0");
-    const d = String(now.getDate()).padStart(2, "0");
-    const dtStart = y + m + d + "T" + hh + mm + "00";
-    const endMin = String(Math.min(59, parseInt(mm, 10) + 15)).padStart(2, "0");
-    const dtEnd = y + m + d + "T" + hh + endMin + "00";
+    var timeVal = document.getElementById("remTime").value || "21:00";
+    var parts = timeVal.split(":");
+    var hh = parts[0];
+    var mm = parts[1];
+    var now = new Date();
+    var y = now.getFullYear();
+    var m = String(now.getMonth() + 1).padStart(2, "0");
+    var d = String(now.getDate()).padStart(2, "0");
+    var dtStart = y + m + d + "T" + hh + mm + "00";
+    var endMin = String(Math.min(59, parseInt(mm, 10) + 15)).padStart(2, "0");
+    var dtEnd = y + m + d + "T" + hh + endMin + "00";
+    var nl = String.fromCharCode(13, 10);
 
-    const lines = [
+    var lines = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
       "PRODID:-//ConsistencyHub//EN",
@@ -651,20 +652,20 @@
       "END:VCALENDAR"
     ];
 
-    const blob = new Blob([lines.join("\n")], { type: "text/calendar;charset=utf-8" });
-    const a = document.createElement("a");
+    var blob = new Blob([lines.join(nl)], { type: "text/calendar;charset=utf-8" });
+    var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "Consistency_Hub_Reminder.ics";
     a.click();
   }
 
   function calcStats(h) {
-    let curStreak = 0;
-    const parts = todayStr.split("-");
-    let checkDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var curStreak = 0;
+    var parts = todayStr.split("-");
+    var checkDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
     while (true) {
-      const ds = checkDate.getFullYear() + "-" + String(checkDate.getMonth() + 1).padStart(2, "0") + "-" + String(checkDate.getDate()).padStart(2, "0");
-      const st = h.logs[ds];
+      var ds = checkDate.getFullYear() + "-" + String(checkDate.getMonth() + 1).padStart(2, "0") + "-" + String(checkDate.getDate()).padStart(2, "0");
+      var st = h.logs[ds];
       if (st === "achieved") {
         curStreak++;
         checkDate.setDate(checkDate.getDate() - 1);
@@ -675,13 +676,13 @@
       }
     }
 
-    const curMonth = dateInput.value.slice(0, 7);
-    let monthAchieved = 0;
-    let totalMarked = 0;
-    let totalSuccess = 0;
+    var curMonth = dateInput.value.slice(0, 7);
+    var monthAchieved = 0;
+    var totalMarked = 0;
+    var totalSuccess = 0;
 
-    for (let k in h.logs) {
-      const st = h.logs[k];
+    for (var k in h.logs) {
+      var st = h.logs[k];
       if (st === "achieved" || st === "passed") {
         totalMarked++;
         if (st === "achieved") totalSuccess++;
@@ -691,17 +692,17 @@
       }
     }
 
-    const rate = totalMarked > 0 ? Math.round((totalSuccess / totalMarked) * 100) : 0;
+    var rate = totalMarked > 0 ? Math.round((totalSuccess / totalMarked) * 100) : 0;
     return { curStreak: curStreak, monthAchieved: monthAchieved, rate: rate };
   }
 
   function render() {
-    const list = document.getElementById("habitList");
-    const d = dateInput.value;
+    var list = document.getElementById("habitList");
+    var d = dateInput.value;
     list.innerHTML = "";
 
     document.getElementById("remTime").value = data.reminder.time || "21:00";
-    const remBtn = document.getElementById("remToggleBtn");
+    var remBtn = document.getElementById("remToggleBtn");
     if (data.reminder.enabled) {
       remBtn.className = "btn-rem-toggle on";
       remBtn.innerText = "Reminder ON";
@@ -710,43 +711,45 @@
       remBtn.innerText = "Reminder OFF";
     }
 
-    let achievedToday = 0;
-    let maxStreak = 0;
+    var achievedToday = 0;
+    var maxStreak = 0;
 
     data.habits.forEach(function(h) {
-      const st = calcStats(h);
+      var st = calcStats(h);
       if (st.curStreak > maxStreak) maxStreak = st.curStreak;
-      const status = h.logs[d] || "";
+      var status = h.logs[d] || "";
       if (status === "achieved") achievedToday++;
 
-      const card = document.createElement("div");
+      var card = document.createElement("div");
       card.className = "habit-card";
 
-      const top = document.createElement("div");
+      var top = document.createElement("div");
       top.className = "habit-top";
 
-      const wrap = document.createElement("div");
+      var wrap = document.createElement("div");
       wrap.className = "habit-title-wrap";
 
-      const nameSpan = document.createElement("span");
+      var nameSpan = document.createElement("span");
       nameSpan.className = "habit-name";
       nameSpan.textContent = h.name;
       wrap.appendChild(nameSpan);
 
       if (h.target) {
-        const targetSpan = document.createElement("span");
+        var targetSpan = document.createElement("span");
         targetSpan.className = "habit-target";
         targetSpan.textContent = "Timer: " + h.target;
         wrap.appendChild(targetSpan);
       }
 
-      const streakSpan = document.createElement("span");
+      var streakSpan = document.createElement("span");
       streakSpan.className = "streak-badge";
       streakSpan.textContent = st.curStreak + " Days Streak";
       wrap.appendChild(streakSpan);
 
-      const actions = document.createElement("div");
+      var actions = document.createElement("div");
       actions.className = "card-actions";
 
-      const editBtn = document.createElement("button");
-      
+      var editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "icon-btn";
+      editBtn.inner
