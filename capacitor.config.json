@@ -1,0 +1,6 @@
+{
+  "appId": "com.hradesh.consistencyhub",
+  "appName": "Consistency Hub",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
